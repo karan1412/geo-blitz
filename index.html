@@ -2,7 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Geo Blitz - a neon rhythm platformer with 19 levels, ship, wave, UFO and ball modes, a shop and a level editor.">
+<meta name="theme-color" content="#0b0820">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Geo Blitz">
 <title>Geo Blitz</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&display=swap" rel="stylesheet">
 <style>
@@ -95,7 +104,7 @@
   #top button{width:42px;height:42px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:rgba(10,6,30,.5);color:#fff;font-size:18px;cursor:pointer}
   #top button:hover{border-color:#fff}
 </style>
-<link rel="manifest" href="manifest.json"></head>
+</head>
 <body>
 <canvas id="c"></canvas>
 
@@ -199,8 +208,8 @@
 <script>
 (() => {
 // ---------- constants ----------
-const T = 40, VIEW_H = 480, GROUND = 380, S = 36;
-const G = 2600, JUMP = 820, PAD = 1150, ORB = 860, PINK_ORB = 600, BLUE_ORB = 320;
+const T = 40, VIEW_H = 540, GROUND = 380, S = 36;
+const G = 3400, JUMP = 900, PAD = 1320, ORB = 920, PINK_ORB = 640, BLUE_ORB = 340;
 const ORB_COL = { y:'#ffe600', k:'#ff4fd8', d:'#3dc8ff' };
 
 // ---------- levels ----------
@@ -241,7 +250,7 @@ const LEVELS = [
     map:`_14 ^x2 _5 * _1 ^x7 _4 B1x2 _1 B2+S2 _3 * B3x2 _3 ^x3 _4 ^x2 ^+o3 ^x6 _5 P2x2 P2+^ P2x2 _5 * _1 ^x5 ^+o2 ^x5 _5 B1+S1 B1x3 B1+S1 _5 ^ _1 ^x2 _1 ^ _4 U2 _10 V7 _4 V7x2 _4 V7 _4 V7 _5 N2 _8 ^x2 _4 U2 _10 P7x2 _4 V7x2 _5 N2 _8 _12` },
   { name:'Omega Rift', tag:'INSANE', stars:5, speed:485, bpm:172, root:54, hue:175, accent:'#3dffea', spike:'#ffffff', player:'#3dffea', player2:'#00403a', isNew:true,
     theme:'void', skin:6, skyCols:['#000000','#001414','#002a2a'],
-    map:`_14 ^x3 _3 ^x3 _5 B1+S1 B1x3 B1+S1 _5 P2x2 P2+^ P2x2 P2+^ P2x2 _4 P3+V2x6 _4 * _1 ^x7 _4 ^x2 ^+o3 ^x3 ^+o5 ^x4 _5 B1x2 B2x2 B3x2 _3 ^x4 _5 P1+S0x2 P2+S0x2 P3+S0x2 P4+S0x2 _3 P3x2 _5 ^x3 _3 ^x3 _5 B2x3 _1 B2+S2 _1 B2x4 _6 ^ _2 ^ _2 ^ _5 * ^x7 _4 Q2 _5 B3x2 _4 P4+P5+P6+P7x2 _4 B3x2 _3 U2 _5 B4x2 _4 P4+P5+P6+P7x2 _4 N2 _4 S0+V7x5 _4 C2 _6 _12` },
+    map:`_14 ^x3 _3 ^x3 _5 B1+S1 B1x3 B1+S1 _5 P2x2 P2+^ P2x2 P2+^ P2x2 _4 P3+V2x6 _4 * _1 ^x7 _4 ^x2 ^+o3 ^x3 ^+o5 ^x4 _7 B1x2 B2x2 B3x2 _3 ^x3 _4 P1+S0x2 P2+S0x2 P3+S0x2 P4+S0x2 _3 P3x2 _5 ^x3 _3 ^x3 _5 B2x3 _1 B2+S2 _1 B2x4 _6 ^ _2 ^ _2 ^ _5 * ^x7 _4 Q2 _5 B3x2 _4 P4+P5+P6+P7x2 _4 B3x2 _3 U2 _5 B4x2 _4 P4+P5+P6+P7x2 _4 N2 _4 S0+V7x5 _4 C2 _6 _12` },
   { name:'Wave Rider', tag:'HARD', stars:4, speed:430, bpm:118, root:57, hue:190, accent:'#00e5ff', spike:'#ff4df0', player:'#00e5ff', player2:'#003a44', isNew:true,
     theme:'synth', skin:1,
     map:`_14 ^x2 _6 B1+S1 _6 ^x3 _8 W1 _3 P3+P4+P5+P6+P7 P3+P4+P5+P6+P7 P3+P4+P5+P6+P7 B1+P4+P5+P6+P7 B1+P4+P5+P6+P7 B2+P5+P6+P7 B2+P5+P6+P7 B3+P6+P7 B3+P6+P7 B3+P6+P7 B3+P6+P7 B3+P6+P7 B2+P5+P6+P7 B2+P5+P6+P7 B1+P4+P5+P6+P7 B1+P4+P5+P6+P7 B1+P4+P5+P6+P7 B1+P4+P5+P6+P7 B2+P5+P6+P7 B2+P5+P6+P7 B3+P6+P7 B3+P6+P7 B4+P7 B4+P7 B4+P7 B4+P7 B4+P7 B3+P6+P7 B3+P6+P7 B2+P5+P6+P7 B2+P5+P6+P7 B1+P4+P5+P6+P7 B1+P4+P5+P6+P7 P3+P4+P5+P6+P7 P3+P4+P5+P6+P7 P3+P4+P5+P6+P7 P3+P4+P5+P6+P7 B1+P4+P5+P6+P7 B1+P4+P5+P6+P7 B2+P5+P6+P7 B2+P5+P6+P7 B2+P5+P6+P7 B2+P5+P6+P7 B2+P5+P6+P7 B2+P5+P6+P7 _3 C2 _8 ^ _3 ^x2 _6 * ^x5 _6 Q2 _5 B3x2 _4 P4+P5+P6+P7x2 _4 C2 _6 W2 _3 B1+P4+P5+P6+P7 B1+P4+P5+P6+P7 B2+P5+P6+P7 B3+P6+P7 B4+P7 B4+P7 B4+P7 B3+P6+P7 B2+P5+P6+P7 B1+P4+P5+P6+P7 B1+P4+P5+P6+P7 B1+P4+P5+P6+P7 B2+P5+P6+P7 B3+P6+P7 B4+P7 B5 B5 B5 B4+P7 B3+P6+P7 B2+P5+P6+P7 B1+P4+P5+P6+P7 P3+P4+P5+P6+P7 P3+P4+P5+P6+P7 P3+P4+P5+P6+P7 P3+P4+P5+P6+P7 B1+P4+P5+P6+P7 B2+P5+P6+P7 B3+P6+P7 B3+P6+P7 B3+P6+P7 B2+P5+P6+P7 B1+P4+P5+P6+P7 B1+P4+P5+P6+P7 B1+P4+P5+P6+P7 B1+P4+P5+P6+P7 _3 C2 _8 ^x2 _12` },
@@ -295,7 +304,7 @@ function build(src){
 LEVELS.forEach((l, i) => { Object.assign(l, build(l.map)); l.theme = l.theme || ['synth','sky','disco','moon','tunnel','reactor','void'][i]; if (l.skin === undefined) l.skin = i; });
 
 // ---------- storage (best %) ----------
-const COINS = {"Neon Start": [[1206, 194], [3048, 154], [4608, 194]], "Sky Hop": [[665, 234], [2694, 154], [4890, 34]], "Pulse Run": [[671, 234], [2271, 234], [4198, 194]], "Spike Valley": [[1460, 114], [3319, 216], [4152, 234]], "Turbo Tunnel": [[1659, 110], [2440, 234], [4554, 96]], "Blitz Core": [[1518, 154], [3146, 110], [4323, 94]], "Hyper Void": [[668, 234], [3206, 94], [5517, 110]], "Candy Drift": [[660, 234], [5023, 110], [5910, 234]], "Neon Beach": [[1587, 110], [2470, 110], [5025, 110]], "Crystal Caves": [[670, 234], [3988, 134], [5186, 100]], "Future Pulse": [[1145, 98], [3711, 26], [4711, 26]], "Starlight Express": [[1090, 114], [3608, 110], [4327, 218]], "Inferno Club": [[1027, 109], [2392, 106], [3590, 177]], "Omega Rift": [[2597, 110], [3963, 114], [6921, 99]], "Wave Rider": [[2634, 205], [4698, 110], [6755, 165]], "Zigzag Doom": [[1950, 162], [3922, 78], [5272, 162]], "Jelly Jungle": [[1496, 164], [4115, 78], [6282, 98]], "Bubblegum Galaxy": [[1877, 229], [3681, 125], [9557, 244]], "Thunder Peak": [[1470, 101], [5335, 176], [8385, 96]]};
+const COINS = {"Neon Start": [[1206, 194], [3048, 154], [4608, 194]], "Sky Hop": [[665, 234], [2694, 154], [4890, 89]], "Pulse Run": [[671, 234], [2271, 234], [4198, 194]], "Spike Valley": [[1460, 114], [3319, 216], [4152, 234]], "Turbo Tunnel": [[1659, 110], [2440, 234], [4554, 137]], "Blitz Core": [[1518, 154], [3146, 110], [4323, 137]], "Hyper Void": [[668, 234], [3206, 133], [5517, 110]], "Candy Drift": [[660, 234], [5023, 110], [5910, 234]], "Neon Beach": [[1587, 110], [2470, 110], [5025, 110]], "Crystal Caves": [[670, 234], [3988, 134], [5186, 147]], "Future Pulse": [[1145, 147], [3711, 93], [4711, 78]], "Starlight Express": [[1090, 114], [3608, 110], [4327, 218]], "Inferno Club": [[1027, 109], [2392, 106], [3590, 177]], "Omega Rift": [[2597, 110], [3963, 114], [6921, 99]], "Wave Rider": [[2634, 205], [4698, 110], [6755, 165]], "Zigzag Doom": [[1950, 162], [3922, 78], [5272, 162]], "Jelly Jungle": [[1496, 164], [4115, 78], [6282, 98]], "Bubblegum Galaxy": [[1877, 229], [3681, 125], [9557, 244]], "Thunder Peak": [[1470, 101], [5335, 176], [8385, 132]]};
 LEVELS.forEach(l => l.coins = (COINS[l.name] || []).map(([x, y]) => ({ x, y })));
 let best = LEVELS.map(() => 0);
 let coinsGot = LEVELS.map(() => [false, false, false]), shopData = { owned:['auto','classic'], spent:0, sel:'auto' }, gfxMode = 'auto';
@@ -724,6 +733,37 @@ function ghostSample(t){
   return { x:d[a] + (d[b] - d[a]) * k, y:d[a + 1] + (d[b + 1] - d[a + 1]) * k, rot:(d[a + 2] + (d[b + 2] - d[a + 2]) * k) / 100, mode:GMODES[d[a + 3]] || 'cube', grav:d[a + 4] ? -1 : 1 };
 }
 var practice = false, checkpoints = [], cpTimer = 0, newBestT = 0, newBestPc = 0, coinFx = [];
+// ---------- best flag (your record, planted in the level) ----------
+// flag.pc = best % when this attempt began; it sits where you officially beat it (pc + 1)
+var flag = { pc:0, x:0, hit:false, t:0 };
+function flagReset(){
+  const b = !practice && lvl && !lvl.custom && lvlIdx >= 0 ? best[lvlIdx] : 0;
+  const on = b >= 5 && b < 99;
+  flag = { pc:on ? b : 0, x:on ? (b + 1) / 100 * lvl.len : 0, hit:false, t:0 };
+}
+function flagCheck(){
+  if (!flag.pc || flag.hit || player.x < flag.x) return;
+  flag.hit = true; flag.t = 1.8; unlock('record');
+  const fx = flag.x + S, fy = player.y + S / 2, cols = ['#ffd700','#ff3df2','#00f0ff','#4dff9a','#ffffff'];
+  for (let i = 0; i < (lowFx ? 18 : 40); i++){
+    const a = Math.random() * Math.PI * 2, v = 120 + Math.random() * 300;
+    particles.push({ x:fx, y:fy, vx:Math.cos(a) * v, vy:Math.sin(a) * v - 160, life:1, max:1, c:cols[i % 5], s:4 + Math.random() * 5, g:620, tri:i % 2 === 0, rot:Math.random() * 6.28, vr:(Math.random() - .5) * 18 });
+  }
+  rings.push({ x:fx, y:fy, r:8, life:0.5, max:0.5, c:'#ffd700', v:320 });
+  if (actx){ const t = actx.currentTime; [0, 4, 7, 12].forEach((n, i) => tone(mtof(84 + n), t + i * 0.05, 0.16, 'triangle', 0.12)); }
+}
+function drawFlag(camX, now){
+  if (!flag.pc) return;
+  const x = flag.x + S;
+  if (x < camX - 90 || x > camX + W + 90) return;
+  const top = GROUND - 190, c = flag.hit ? '#ffd700' : '#ff4f6d', wv = Math.sin(now / 160) * 4;
+  ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(x - 1, top, 2, GROUND - top);
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, top, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x, top + 4); ctx.quadraticCurveTo(x - 32, top + 4 + wv, x - 66, top + 18 - wv); ctx.quadraticCurveTo(x - 32, top + 22 + wv, x, top + 34); ctx.closePath(); ctx.fill();
+  ctx.font = '900 11px Orbitron, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.65)';
+  const label = 'BEST ' + flag.pc + '%';
+  ctx.strokeText(label, x, top - 10); ctx.fillStyle = '#fff'; ctx.fillText(label, x, top - 10);
+}
 function safeSpot(){
   const p = player, objs = lvl.objs;
   for (let i = firstIdx(objs, p.x - T); i < objs.length && objs[i].x < p.x + T * 4; i++){
@@ -749,6 +789,7 @@ function respawn(){
   lvl.objs.forEach(o => { if (!cp || o.x > cp.x - T) o.used = false; });
   held = false; buffer = 0; trail = []; rings = []; squash = 0; player.coy = 0;
   ghostRec = []; ghostT = 0; ghostAcc = 0; ghostPlay = ghostActive() ? ghosts[lvl.name] || null : null;
+  flagReset();
   musicStart_(lvl.bpm, lvl.root);
 }
 var cpMsg = { t:0, text:'', c:'#4dff9a' };
@@ -776,7 +817,7 @@ function removeCheckpoint(){
 function progress(){ return Math.max(0, Math.min(100, player.x / lvl.len * 100)); }
 function die(){
   stats.deaths++; if (!practice && progress() >= 95) unlock('close'); saveStats();
-  state = 'dead'; deadTimer = 0.8; flash = 1; shake = 12;
+  flag.t = 0; state = 'dead'; deadTimer = 0.8; flash = 1; shake = 12;
   musicStop(); sfx('die');
   rings.push({ x:player.x + S/2, y:player.y + S/2, r:8, life:0.5, max:0.5, c:playerLook(lvl).player, v:420 }, { x:player.x + S/2, y:player.y + S/2, r:4, life:0.35, max:0.35, c:'#fff', v:260 });
   const pc = Math.floor(progress()); if (ghostPlay && !practice && pc > ghostPlay.pc) unlock('ghost'); ghostSave(pc); if (!practice && !lvl.custom && pc > best[lvlIdx]){ if (best[lvlIdx] > 0 || pc >= 5){ newBestT = 1.8; newBestPc = pc; } best[lvlIdx] = pc; saveBest(); checkInsane(); }
@@ -821,14 +862,14 @@ function physics(dt){
     if (o.t === 'b'){
       if (wave){ if (overlap(p.x + 11, p.y + 11, S - 22, S - 22, o.x, o.y, T, T)){ die(); return; } continue; }
       if (overlap(p.x, p.y, S, S, o.x, o.y, T, T)){
-        if (prevY + S <= o.y + 10 && p.vy >= 0){ p.y = o.y - S; p.vy = 0; if (g > 0 && !ship) p.grounded = true; }
-        else if (prevY >= o.y + T - 10 && p.vy <= 0){ p.y = o.y + T; p.vy = 0; if (g < 0 && !ship) p.grounded = true; }
+        if (prevY + S <= o.y + 16 && p.vy >= 0){ p.y = o.y - S; p.vy = 0; if (g > 0 && !ship) p.grounded = true; }
+        else if (prevY >= o.y + T - 16 && p.vy <= 0){ p.y = o.y + T; p.vy = 0; if (g < 0 && !ship) p.grounded = true; }
         else { die(); return; }
       }
     } else if (o.t === 's'){
-      if (overlap(p.x + (wave ? 11 : 5), p.y + (wave ? 11 : 5), S - (wave ? 22 : 10), S - (wave ? 22 : 10), o.x + 13, o.y + 14, 14, T - 14)){ die(); return; }
+      if (overlap(p.x + (wave ? 11 : 5), p.y + (wave ? 11 : 5), S - (wave ? 22 : 10), S - (wave ? 22 : 10), o.x + 14, o.y + 15, 12, T - 15)){ die(); return; }
     } else if (o.t === 'h'){
-      if (overlap(p.x + (wave ? 11 : 5), p.y + (wave ? 11 : 5), S - (wave ? 22 : 10), S - (wave ? 22 : 10), o.x + 13, o.y, 14, T - 14)){ die(); return; }
+      if (overlap(p.x + (wave ? 11 : 5), p.y + (wave ? 11 : 5), S - (wave ? 22 : 10), S - (wave ? 22 : 10), o.x + 14, o.y, 12, T - 15)){ die(); return; }
     } else if (o.t === 'p'){
       if (!wave && !o.used && overlap(p.x, p.y, S, S, o.x + 4, o.y + T - 12, T - 8, 12)){
         p.vy = (ship ? -SHIP_MAX : -PAD) * g; p.grounded = false; o.used = true; statPad(); sfx('pad'); burst(o.x + T/2, o.y + T - 6, '#ffe600', 14);
@@ -875,10 +916,11 @@ function update(dt){
     const wasG = player.grounded;
     for (let i = 0; i < n && state === 'play'; i++) physics(dt / n);
     if (state === 'play'){
-      if (!wasG && player.grounded){ squash = 0.9; rings.push({ x:player.x + S / 2, y:player.y + S, r:6, life:0.32, max:0.32, c:'#ffffff', v:170, flat:true }); for (let k = 0; k < 8; k++) particles.push({ x:player.x + Math.random()*S, y:player.y + S, vx:(Math.random()-.5)*160, vy:-Math.random()*90, life:0.35, max:0.35, c:'#ffffff', s:2 + Math.random()*3, g:300 }); }
-      else if (wasG && !player.grounded && player.vy < 0){ squash = -0.7; for (let k = 0; k < 6; k++) particles.push({ x:player.x + S / 2, y:player.y + S, vx:(Math.random() - .5) * 120, vy:20 + Math.random() * 40, life:0.3, max:0.3, c:lvl.accent, s:2 + Math.random() * 2, g:0 }); }
+      if (!wasG && player.grounded){ squash = 0.35; rings.push({ x:player.x + S / 2, y:player.y + S, r:6, life:0.32, max:0.32, c:'#ffffff', v:170, flat:true }); for (let k = 0; k < 8; k++) particles.push({ x:player.x + Math.random()*S, y:player.y + S, vx:(Math.random()-.5)*160, vy:-Math.random()*90, life:0.35, max:0.35, c:'#ffffff', s:2 + Math.random()*3, g:300 }); }
+      else if (wasG && !player.grounded && player.vy < 0){ squash = -0.3; for (let k = 0; k < 6; k++) particles.push({ x:player.x + S / 2, y:player.y + S, vx:(Math.random() - .5) * 120, vy:20 + Math.random() * 40, life:0.3, max:0.3, c:lvl.accent, s:2 + Math.random() * 2, g:0 }); }
       trail.unshift({ x:player.x, y:player.y, rot:player.rot }); if (trail.length > (player.mode === 'wave' ? 46 : player.mode === 'ship' ? 22 : 9)) trail.pop();
       trailFx(player);
+      flagCheck();
       if (Math.random() < 0.35) streaks.push({ x:W + 10, y:Math.random() * GROUND, l:40 + Math.random() * 120, v:900 + Math.random() * 700, a:0.04 + Math.random() * 0.08 });
     }
     if (state === 'play'){
@@ -890,7 +932,7 @@ function update(dt){
         const tr = Math.atan2(p.vy, lvl.speed) * 0.75; p.rot += (tr - p.rot) * Math.min(1, dt * 14);
         if (Math.random() < 0.9) particles.push({ x:p.x - 4, y:p.y + S / 2 + (Math.random() - .5) * 8, vx:-180 - Math.random() * 120, vy:(Math.random() - .5) * 40, life:0.3, max:0.3, c:Math.random() < 0.5 ? '#ffb000' : '#ff4d2d', s:3 + Math.random() * 4, g:0 });
       }
-      else if (!p.grounded) p.rot += 6.4 * dt * p.grav;
+      else if (!p.grounded) p.rot += (Math.PI * G / (2 * JUMP)) * dt * p.grav;
       else {
         const target = Math.round(p.rot / (Math.PI / 2)) * (Math.PI / 2);
         p.rot += (target - p.rot) * Math.min(1, dt * 22);
@@ -926,7 +968,7 @@ function update(dt){
     fwT -= dt;
     if (fwT <= 0){
       fwT = 0.25;
-      const fx = player.x - W * 0.28 + W * (0.15 + Math.random() * 0.7), fy = 50 + Math.random() * 190;
+      const fx = player.x - W * 0.2 + W * (0.15 + Math.random() * 0.7), fy = 50 + Math.random() * 190;
       const cols = ['#00f0ff','#ff3df2','#ffe600','#4dff9a','#ffffff', lvl.accent], c = cols[Math.floor(Math.random() * cols.length)];
       for (let i = 0; i < 40; i++){ const a = i / 40 * Math.PI * 2, sp = 140 + Math.random() * 120; particles.push({ x:fx, y:fy, vx:Math.cos(a) * sp, vy:Math.sin(a) * sp, life:1.1, max:1.1, c, s:3 + Math.random() * 2, g:140 }); }
       rings.push({ x:fx, y:fy, r:4, life:0.5, max:0.5, c, v:300 });
@@ -936,7 +978,7 @@ function update(dt){
   squash *= Math.exp(-dt * 12);
   for (const r of rings){ r.r += r.v * dt; r.life -= dt; } rings = rings.filter(r => r.life > 0);
   for (const s2 of streaks) s2.x -= s2.v * dt; streaks = streaks.filter(s2 => s2.x + s2.l > 0);
-  introT = Math.max(0, introT - dt); cpMsg.t = Math.max(0, cpMsg.t - dt); newBestT = Math.max(0, newBestT - dt);
+  flag.t = Math.max(0, flag.t - dt); introT = Math.max(0, introT - dt); cpMsg.t = Math.max(0, cpMsg.t - dt); newBestT = Math.max(0, newBestT - dt);
   coinFx.forEach(f => f.t += dt); coinFx = coinFx.filter(f => f.t < 1.2);
   const drift = state === 'play' ? lvl.speed * 0.12 : 25;
   for (const e of embers){ e.x -= (e.vx + drift) * dt; e.y -= e.vy * dt; if (e.x < -10) e.x += W + 20; if (e.y < -10){ e.y = GROUND + 5; e.x = Math.random() * W; } }
@@ -2190,7 +2232,7 @@ function draw(now){
   const sx = shake ? (Math.random() - .5) * shake : 0, sy = shake ? (Math.random() - .5) * shake : 0;
   const z = 1 + pulse * 0.012;
   ctx.setTransform(scale * z, 0, 0, scale * z, sx * scale + cvs.width * (1 - z) / 2, sy * scale + cvs.height * (1 - z) / 2);
-  const camX = state === 'menu' ? menuCam : state === 'editor' ? edCam : player.x - W * 0.28;
+  const camX = state === 'menu' ? menuCam : state === 'editor' ? edCam : player.x - W * 0.2;
 
   drawBackground(L, li, camX, now, pulse);
   if (L.storm) drawStorm(L, camX, now);
@@ -2301,6 +2343,7 @@ function draw(now){
       ctx.restore();
     });
   }
+  if (state === 'play' || state === 'dead' || state === 'paused') drawFlag(camX, now);
   if (state === 'editor') drawEditorGrid(camX, now);
   drawGhost(L, now);
   drawPlayer(L, now, false);
@@ -2389,6 +2432,10 @@ function draw(now){
         else { ctx.strokeStyle = 'rgba(255,215,0,.5)'; ctx.lineWidth = 2; ctx.stroke(); }
         ctx.restore();
       }
+    }
+    if (flag.t > 0 && state === 'play'){
+      ctx.save(); ctx.globalAlpha = Math.min(1, flag.t / 0.4); ctx.textAlign = 'center';
+      ctx.font = '900 24px Orbitron, sans-serif'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(20,8,40,.85)'; ctx.strokeText('🚩 NEW RECORD! KEEP GOING!', W / 2, VIEW_H - 40); ctx.fillStyle = '#ffd700'; ctx.fillText('🚩 NEW RECORD! KEEP GOING!', W / 2, VIEW_H - 40); ctx.restore();
     }
     if (newBestT > 0){
       const a = Math.min(1, newBestT / 0.4), sc = 1 + Math.max(0, newBestT - 1.5) * 1.2;
@@ -2544,6 +2591,7 @@ const ACH = [
   { id:'insane50', icon:'😈', name:'Brave Soul', desc:'Reach 50% on an INSANE level', r:2 },
   { id:'comeback', icon:'💪', name:'Comeback Kid', desc:'Beat a level after 50+ attempts in a row', r:4 },
   { id:'storm', icon:'⛈️', name:'Storm Chaser', desc:'Beat Thunder Peak (watch out for lightning!)', r:3 },
+  { id:'record', icon:'🚩', name:'Record Breaker', desc:'Zoom past your own BEST flag', r:2 },
   { id:'clears25', icon:'🏆', name:'Unstoppable', desc:'Beat levels 25 times in total', r:4, prog:() => [stats.clears, 25] },
 ];
 (() => { const pr = { att100:[() => stats.attempts, 100], att1000:[() => stats.attempts, 1000], jumps1000:[() => stats.jumps, 1000], cp10:[() => stats.cps, 10], coins10:[() => totalCoins(), 10], time:[() => Math.floor(stats.time / 60), 30] };
@@ -2945,6 +2993,11 @@ applyGfx();
 edInit();
 checkClears(); checkCoins(); checkSkins();
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 </script>
 </body>
 </html>
