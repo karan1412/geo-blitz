@@ -694,6 +694,8 @@ const TRAILS = [
   { id:'t_fire', name:'Fire', price:14 },
   { id:'t_star', name:'Stardust', price:18 },
   { id:'t_heart', name:'Love Hearts', price:22 },
+  { id:'t_bolt', name:'Lightning', price:20, isNew:true },
+  { id:'t_snow', name:'Snowflakes', price:16, isNew:true },
 ];
 function trailSel(){ const id = shopData.trail || 't_none'; return TRAILS.some(t => t.id === id) ? id : 't_none'; }
 function trailFx(p){
@@ -703,6 +705,8 @@ function trailFx(p){
   if (tr === 't_fire') particles.push({ x, y, vx:-60 - Math.random() * 60, vy:-40 - Math.random() * 60, life:0.45, max:0.45, c:['#ffe600','#ff9a1a','#ff4d2d'][Math.random() * 3 | 0], s:4 + Math.random() * 5, g:-160 });
   else if (tr === 't_star') particles.push({ x, y, vx:-30 - Math.random() * 40, vy:(Math.random() - .5) * 60, life:0.7, max:0.7, c:Math.random() < 0.5 ? '#ffe680' : '#ffffff', s:4 + Math.random() * 4, g:30, sh:'s' });
   else if (tr === 't_heart') particles.push({ x, y, vx:-30 - Math.random() * 30, vy:-30 - Math.random() * 40, life:0.8, max:0.8, c:Math.random() < 0.6 ? '#ff4f9a' : '#ffa3d1', s:6 + Math.random() * 4, g:-30, sh:'h' });
+  else if (tr === 't_bolt') particles.push({ x, y, vx:-50 - Math.random() * 50, vy:(Math.random() - .5) * 90, life:0.35, max:0.35, c:Math.random() < 0.5 ? '#fff6a8' : '#ffffff', s:5 + Math.random() * 4, g:0, sh:'z' });
+  else if (tr === 't_snow') particles.push({ x, y, vx:-25 - Math.random() * 35, vy:10 + Math.random() * 30, life:1.0, max:1.0, c:Math.random() < 0.5 ? '#d8f3ff' : '#ffffff', s:4 + Math.random() * 4, g:40, sh:'f' });
   else if (tr === 't_bubble') particles.push({ x, y, vx:-20 - Math.random() * 30, vy:-20 - Math.random() * 40, life:0.9, max:0.9, c:Math.random() < 0.5 ? '#9ee8ff' : '#ffffff', s:4 + Math.random() * 5, g:-40, sh:'b' });
 }
 function playerLook(L){
@@ -1756,6 +1760,8 @@ function drawShapePt(pt, sz, a, g){
   g = g || ctx; const x = pt.x, y = pt.y;
   if (pt.sh === 's'){ const r = sz * (0.7 + 0.5 * Math.abs(Math.sin(pt.life * 18))); g.fillRect(x - r, y - 1, r * 2, 2); g.fillRect(x - 1, y - r, 2, r * 2); g.fillRect(x - r * 0.35, y - r * 0.35, r * 0.7, r * 0.7); }
   else if (pt.sh === 'h'){ g.beginPath(); g.moveTo(x, y + sz * 0.9); g.bezierCurveTo(x - sz * 1.4, y - sz * 0.1, x - sz * 0.6, y - sz * 1.2, x, y - sz * 0.35); g.bezierCurveTo(x + sz * 0.6, y - sz * 1.2, x + sz * 1.4, y - sz * 0.1, x, y + sz * 0.9); g.fill(); }
+  else if (pt.sh === 'z'){ g.strokeStyle = pt.c; g.lineWidth = 2; g.beginPath(); g.moveTo(x + sz * 0.5, y - sz); g.lineTo(x - sz * 0.2, y - sz * 0.1); g.lineTo(x + sz * 0.3, y + sz * 0.1); g.lineTo(x - sz * 0.5, y + sz); g.stroke(); }
+  else if (pt.sh === 'f'){ g.strokeStyle = pt.c; g.lineWidth = 1.5; g.beginPath(); for (let k = 0; k < 3; k++){ const a = k * Math.PI / 3 + pt.life * 2, dx = Math.cos(a) * sz, dy = Math.sin(a) * sz; g.moveTo(x - dx, y - dy); g.lineTo(x + dx, y + dy); } g.stroke(); }
   else if (pt.sh === 'b'){ g.strokeStyle = pt.c; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, sz, 0, Math.PI * 2); g.stroke(); g.fillRect(x - sz * 0.45, y - sz * 0.45, 2, 2); }
 }
 function drawPlayer(L, now, mirror){
@@ -2917,7 +2923,7 @@ function renderTrails(){
   $('trails').innerHTML = TRAILS.map(t => {
     const own = t.price === 0 || shopData.owned.includes(t.id), sel = trailSel() === t.id;
     const label = sel ? '✓ SELECTED' : own ? 'SELECT' : `🪙 ${t.price}${wallet() < t.price ? ' 🔒' : ''}`;
-    return `<button class="sk ${sel ? 'sel' : ''} ${own ? '' : 'locked'}" style="--c:#ff8ad8" data-id="${t.id}"><canvas width="168" height="168"></canvas><b>${t.name}</b><span>${label}</span></button>`;
+    return `<button class="sk ${sel ? 'sel' : ''} ${own ? '' : 'locked'}" style="--c:#ff8ad8" data-id="${t.id}"><canvas width="168" height="168"></canvas><b>${t.isNew && !own ? '<i class="skNew">NEW</i> ' : ''}${t.name}</b><span>${label}</span></button>`;
   }).join('');
   $('trails').querySelectorAll('.sk').forEach(b => {
     const t = TRAILS.find(x => x.id === b.dataset.id), g = b.querySelector('canvas').getContext('2d');
@@ -2929,6 +2935,7 @@ function renderTrails(){
       if (t.id === 't_none'){ g.fillStyle = '#00f0ff'; g.globalAlpha = k * 0.35; g.fillRect(x - sz, y - sz, sz * 2, sz * 2); }
       else if (t.id === 't_rainbow'){ g.fillStyle = `hsl(${i * 45},100%,60%)`; g.fillRect(x - sz, y - sz, sz * 2, sz * 2); }
       else if (t.id === 't_fire'){ g.fillStyle = ['#ffe600','#ff9a1a','#ff4d2d'][i % 3]; g.fillRect(x - sz * 0.6, y - 8 - i * 3 - sz * 0.6, sz * 1.2, sz * 1.2); }
+      else if (t.id === 't_bolt' || t.id === 't_snow'){ const c = t.id === 't_bolt' ? (i % 2 ? '#fff6a8' : '#fff') : (i % 2 ? '#d8f3ff' : '#fff'); g.fillStyle = c; drawShapePt({ x, y:y + (t.id === 't_snow' ? i * 2 : 0), c, sh:t.id === 't_bolt' ? 'z' : 'f', life:i * 0.1 }, sz * 0.9, 1, g); }
       else { const c = t.id === 't_star' ? (i % 2 ? '#ffe680' : '#fff') : t.id === 't_heart' ? (i % 2 ? '#ffa3d1' : '#ff4f9a') : (i % 2 ? '#fff' : '#9ee8ff'); g.fillStyle = c; drawShapePt({ x, y:y - (t.id === 't_star' ? 0 : i * 3), c, sh:t.id === 't_star' ? 's' : t.id === 't_heart' ? 'h' : 'b', life:i * 0.1 }, sz * 0.75, 1, g); }
     }
     g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;

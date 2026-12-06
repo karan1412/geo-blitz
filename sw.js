@@ -1,6 +1,6 @@
 // Geo Blitz service worker — makes the game work offline.
 // When you upload a new index.html, bump VERSION so players get the update.
-const VERSION = 'geo-blitz-v2';
+const VERSION = 'geo-blitz-v3';
 const CORE = [
   './', './index.html', './manifest.json', './privacy.html',
   './icons/icon-192.png', './icons/icon-512.png',

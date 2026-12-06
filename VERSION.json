@@ -1,1 +1,9 @@
-{ "web": 2, "store": "1.0.0", "store_last_update": "first release", "notes": "web = sw.js cache version; store = last Microsoft Store package version" }
+{
+ "web": 3,
+ "store": "1.0.0",
+ "store_last_update": "first release",
+ "notes": "web = sw.js cache version; store = last Microsoft Store package version",
+ "pending_store_notes": [
+  "New shop trails: Lightning ⚡ and Snowflakes ❄️!"
+ ]
+}
